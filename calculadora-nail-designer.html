@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora ROI Nail Designer - Brasil 2024</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-purple-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-chart-line text-pink-600"></i>
+                Calculadora ROI Nail Designer
+            </h1>
+            <p class="text-gray-600 text-lg">Dados reais do mercado brasileiro 2024</p>
+            <div class="bg-white rounded-lg shadow-sm p-4 mt-4 inline-block">
+                <p class="text-sm text-gray-700">
+                    <strong>Baseado em pesquisa real:</strong> CPL R$ 8-35 | Ticket Médio R$ 104 | Conversão 64%
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Painel de Controle -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-sliders-h text-pink-600"></i>
+                        Configurações
+                    </h2>
+
+                    <!-- Investimento -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-dollar-sign text-green-600"></i>
+                            Investimento Inicial
+                        </label>
+                        <input type="number" id="investimento" value="500" min="100" max="10000" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-lg">
+                        <p class="text-sm text-gray-500 mt-1">Entre R$ 100 e R$ 10.000</p>
+                    </div>
+
+                    <!-- CPL -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-target text-blue-600"></i>
+                            Custo Por Lead (CPL): R$ <span id="cpl-value">22</span>
+                        </label>
+                        <input type="range" id="cpl-slider" min="8" max="35" value="22" 
+                               class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>R$ 8 (Mínimo)</span>
+                            <span>R$ 35 (Máximo)</span>
+                        </div>
+                    </div>
+
+                    <!-- Taxa de Conversão -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-percentage text-purple-600"></i>
+                            Taxa de Conversão: <span id="conversao-value">64</span>%
+                        </label>
+                        <input type="range" id="conversao-slider" min="50" max="75" value="64" 
+                               class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>50%</span>
+                            <span>75%</span>
+                        </div>
+                    </div>
+
+                    <!-- Ticket Médio -->
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-tag text-orange-600"></i>
+                            Ticket Médio
+                        </label>
+                        <input type="number" id="ticket" value="104" min="50" max="300" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-lg">
+                    </div>
+
+                    <!-- Cenários Pré-definidos -->
+                    <div class="border-t pt-6">
+                        <h3 class="font-semibold text-gray-700 mb-3">Cenários Rápidos:</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setCenario('conservador')" 
+                                    class="bg-red-100 hover:bg-red-200 text-red-800 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Conservador
+                            </button>
+                            <button onclick="setCenario('realista')" 
+                                    class="bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Realista
+                            </button>
+                            <button onclick="setCenario('otimista')" 
+                                    class="bg-green-100 hover:bg-green-200 text-green-800 px-3 py-2 rounded-lg text-sm font-medium transition-colors">
+                                Otimista
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-chart-bar text-green-600"></i>
+                        Resultados
+                    </h2>
+
+                    <!-- Cards de Resultados -->
+                    <div class="space-y-4">
+                        <!-- Leads Gerados -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-blue-600 font-medium">Leads Gerados</p>
+                                    <p class="text-2xl font-bold text-blue-800" id="leads-result">23</p>
+                                </div>
+                                <i class="fas fa-users text-blue-600 text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- Clientes Convertidos -->
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-purple-600 font-medium">Clientes Convertidos</p>
+                                    <p class="text-2xl font-bold text-purple-800" id="clientes-result">15</p>
+                                </div>
+                                <i class="fas fa-user-check text-purple-600 text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- Receita Total -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-green-600 font-medium">Receita Total</p>
+                                    <p class="text-2xl font-bold text-green-800" id="receita-result">R$ 1.560</p>
+                                </div>
+                                <i class="fas fa-money-bill-wave text-green-600 text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- ROI -->
+                        <div class="rounded-lg p-4" id="roi-card">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium" id="roi-label">ROI</p>
+                                    <p class="text-2xl font-bold" id="roi-result">+212%</p>
+                                </div>
+                                <i class="fas fa-chart-pie text-2xl" id="roi-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Lucro/Prejuízo -->
+                        <div class="rounded-lg p-4" id="lucro-card">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium" id="lucro-label">Lucro Líquido</p>
+                                    <p class="text-2xl font-bold" id="lucro-result">+R$ 1.060</p>
+                                </div>
+                                <i class="fas fa-arrow-trend-up text-2xl" id="lucro-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumo do Funil -->
+                    <div class="mt-6 bg-gray-50 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-700 mb-3">
+                            <i class="fas fa-funnel-dollar text-indigo-600"></i>
+                            Funil de Conversão
+                        </h3>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Investimento →</span>
+                                <span class="font-medium" id="funil-investimento">R$ 500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Leads →</span>
+                                <span class="font-medium" id="funil-leads">23 leads</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Clientes →</span>
+                                <span class="font-medium" id="funil-clientes">15 clientes (64%)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Receita →</span>
+                                <span class="font-medium" id="funil-receita">R$ 1.560</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-info-circle text-blue-600"></i>
+                    Sobre os Dados
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-2">Pesquisa Realizada</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Análise de especialistas em tráfego pago</li>
+                            <li>• Dados de campanhas reais do setor</li>
+                            <li>• Benchmarks do mercado brasileiro</li>
+                            <li>• Taxa de conversão 64% (acima da média)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-2">Dicas de Otimização</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• Segmente por região de atendimento</li>
+                            <li>• Use horários de menor concorrência</li>
+                            <li>• Criativos com antes/depois funcionam</li>
+                            <li>• Teste diferentes públicos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ec4899;
+            cursor: pointer;
+        }
+        
+        .slider::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ec4899;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+
+    <script>
+        // Elementos DOM
+        const investimentoInput = document.getElementById('investimento');
+        const cplSlider = document.getElementById('cpl-slider');
+        const cplValue = document.getElementById('cpl-value');
+        const conversaoSlider = document.getElementById('conversao-slider');
+        const conversaoValue = document.getElementById('conversao-value');
+        const ticketInput = document.getElementById('ticket');
+
+        // Elementos de resultado
+        const leadsResult = document.getElementById('leads-result');
+        const clientesResult = document.getElementById('clientes-result');
+        const receitaResult = document.getElementById('receita-result');
+        const roiResult = document.getElementById('roi-result');
+        const lucroResult = document.getElementById('lucro-result');
+        const roiCard = document.getElementById('roi-card');
+        const lucroCard = document.getElementById('lucro-card');
+        const roiLabel = document.getElementById('roi-label');
+        const lucroLabel = document.getElementById('lucro-label');
+        const roiIcon = document.getElementById('roi-icon');
+        const lucroIcon = document.getElementById('lucro-icon');
+
+        // Elementos do funil
+        const funilInvestimento = document.getElementById('funil-investimento');
+        const funilLeads = document.getElementById('funil-leads');
+        const funilClientes = document.getElementById('funil-clientes');
+        const funilReceita = document.getElementById('funil-receita');
+
+        // Função para calcular ROI
+        function calcularROI() {
+            const investimento = parseFloat(investimentoInput.value) || 500;
+            const cpl = parseFloat(cplSlider.value) || 22;
+            const conversao = parseFloat(conversaoSlider.value) / 100 || 0.64;
+            const ticket = parseFloat(ticketInput.value) || 104;
+
+            // Cálculos
+            const leads = Math.floor(investimento / cpl);
+            const clientes = Math.floor(leads * conversao);
+            const receita = clientes * ticket;
+            const lucro = receita - investimento;
+            const roi = ((receita - investimento) / investimento) * 100;
+
+            // Atualizar resultados
+            leadsResult.textContent = leads;
+            clientesResult.textContent = clientes;
+            receitaResult.textContent = `R$ ${receita.toLocaleString('pt-BR')}`;
+            
+            // ROI com cores
+            if (roi > 0) {
+                roiCard.className = 'bg-green-50 rounded-lg p-4';
+                roiLabel.className = 'text-green-600 font-medium';
+                roiResult.className = 'text-2xl font-bold text-green-800';
+                roiIcon.className = 'fas fa-chart-pie text-green-600 text-2xl';
+                roiResult.textContent = `+${roi.toFixed(0)}%`;
+            } else {
+                roiCard.className = 'bg-red-50 rounded-lg p-4';
+                roiLabel.className = 'text-red-600 font-medium';
+                roiResult.className = 'text-2xl font-bold text-red-800';
+                roiIcon.className = 'fas fa-chart-pie text-red-600 text-2xl';
+                roiResult.textContent = `${roi.toFixed(0)}%`;
+            }
+
+            // Lucro com cores
+            if (lucro > 0) {
+                lucroCard.className = 'bg-green-50 rounded-lg p-4';
+                lucroLabel.className = 'text-green-600 font-medium';
+                lucroResult.className = 'text-2xl font-bold text-green-800';
+                lucroIcon.className = 'fas fa-arrow-trend-up text-green-600 text-2xl';
+                lucroResult.textContent = `+R$ ${lucro.toLocaleString('pt-BR')}`;
+                lucroLabel.textContent = 'Lucro Líquido';
+            } else {
+                lucroCard.className = 'bg-red-50 rounded-lg p-4';
+                lucroLabel.className = 'text-red-600 font-medium';
+                lucroResult.className = 'text-2xl font-bold text-red-800';
+                lucroIcon.className = 'fas fa-arrow-trend-down text-red-600 text-2xl';
+                lucroResult.textContent = `-R$ ${Math.abs(lucro).toLocaleString('pt-BR')}`;
+                lucroLabel.textContent = 'Prejuízo';
+            }
+
+            // Atualizar funil
+            funilInvestimento.textContent = `R$ ${investimento.toLocaleString('pt-BR')}`;
+            funilLeads.textContent = `${leads} leads`;
+            funilClientes.textContent = `${clientes} clientes (${(conversao * 100).toFixed(0)}%)`;
+            funilReceita.textContent = `R$ ${receita.toLocaleString('pt-BR')}`;
+        }
+
+        // Função para cenários pré-definidos
+        function setCenario(tipo) {
+            switch(tipo) {
+                case 'conservador':
+                    investimentoInput.value = 500;
+                    cplSlider.value = 30;
+                    conversaoSlider.value = 50;
+                    ticketInput.value = 104;
+                    break;
+                case 'realista':
+                    investimentoInput.value = 500;
+                    cplSlider.value = 22;
+                    conversaoSlider.value = 64;
+                    ticketInput.value = 104;
+                    break;
+                case 'otimista':
+                    investimentoInput.value = 500;
+                    cplSlider.value = 12;
+                    conversaoSlider.value = 70;
+                    ticketInput.value = 104;
+                    break;
+            }
+            updateSliderValues();
+            calcularROI();
+        }
+
+        // Função para atualizar valores dos sliders
+        function updateSliderValues() {
+            cplValue.textContent = cplSlider.value;
+            conversaoValue.textContent = conversaoSlider.value;
+        }
+
+        // Event listeners
+        investimentoInput.addEventListener('input', calcularROI);
+        cplSlider.addEventListener('input', () => {
+            updateSliderValues();
+            calcularROI();
+        });
+        conversaoSlider.addEventListener('input', () => {
+            updateSliderValues();
+            calcularROI();
+        });
+        ticketInput.addEventListener('input', calcularROI);
+
+        // Inicializar
+        updateSliderValues();
+        calcularROI();
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"9790ef368ae2dc15","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.8.0","token":"4edd5f8ec12a48cfa682ab8261b80a79"}' crossorigin="anonymous"></script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDkj0GFJnCan9pFDnzMXNDRJ5f3mlWHTHSk7nHZIGVwa4p5KyX%2BhJDZYr9bXz0YmfydI39f39DNgpOf5IIwU6rii6GAv5Hrbu44T%2BWv3ZxuCzXyKYbYVPdYU6S48C4JES1d9R1memoqYSlg9%2BOt6r4Qwe4wo5upv34hJwQngUUFqSSlQYPmdkWY0o%2FX4XkF6tKZU08tzZ6pCkLlXg4oFrWZjSdi%2BmypQ6dSw%2BYNOb93uS%2FB732Shw2oZMzr3t6jhl%2FY81HzTOhDvEcecSuldqFO5rZj5QAyQwGKamP%2F33ae37L%2F7UL3%2FfiSl2POWxu6fOZiaoyEDy1YzZ9kFjdevagIzD34zXffOtmRHh7vF5goZxYCyBLEmMb4fKrYdjgrKwwGDHkX%2B4fY8mX4epm6hOO6DSQiLnLfnFZleciGMtPiJXL%2BVJ%2F9dXrwxeFrjTkFjuEcx6Mx7jqPcHEzlQ7uCj5MDEYmpaL4OxXg6SNqSt8ijLlXAhHRghsWExkbpphDJf5XmrNuobZ6gib9gwW7oLJ%2FA%3D";
+        window.__genspark_locale = "pt-BR";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDkj0GFJnCan9pFDnzMXNDRJ5f3mlWHTHSk7nHZIGVwa4p5KyX+hJDZYr9bXz0YmfydI39f39DNgpOf5IIwU6rii6GAv5Hrbu44T+Wv3ZxuCzXyKYbYVPdYU6S48C4JES1d9R1memoqYSlg9+Ot6r4Qwe4wo5upv34hJwQngUUFqSSlQYPmdkWY0o/X4XkF6tKZU08tzZ6pCkLlXg4oFrWZjSdi+mypQ6dSw+YNOb93uS/B732Shw2oZMzr3t6jhl/Y81HzTOhDvEcecSuldqFO5rZj5QAyQwGKamP/33ae37L/7UL3/fiSl2POWxu6fOZiaoyEDy1YzZ9kFjdevagIzD34zXffOtmRHh7vF5goZxYCyBLEmMb4fKrYdjgrKwwGDHkX+4fY8mX4epm6hOO6DSQiLnLfnFZleciGMtPiJXL+VJ/9dXrwxeFrjTkFjuEcx6Mx7jqPcHEzlQ7uCj5MDEYmpaL4OxXg6SNqSt8ijLlXAhHRghsWExkbpphDJf5XmrNuobZ6gib9gwW7oLJ/A=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
